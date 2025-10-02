@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Donation Helper</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: auto; padding: 20px; }
+        input, button { padding: 10px; margin-top: 10px; width: 100%; }
+        .ngo { margin-top: 15px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h2>Food Donation Helper – Agra</h2>
+    <form method="POST">
+        <input type="text" name="restaurant_address" placeholder="Enter Restaurant Address" required>
+        <button type="submit">Find Nearby NGOs</button>
+    </form>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    {% if results %}
+        <h3>NGOs within 5 km:</h3>
+        {% for ngo in results %}
+            <div class="ngo">
+                <strong>{{ loop.index }}. {{ ngo.name }}</strong><br>
+                Distance: {{ ngo.distance | round(2) }} km<br>
+                Duration: {{ ngo.duration | round(1) }} min
+            </div>
+        {% endfor %}
+    {% endif %}
+</body>
+</html>
